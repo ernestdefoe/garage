@@ -16,13 +16,13 @@
 use ErnestDefoe\Garage\Access;
 use ErnestDefoe\Garage\Api;
 use ErnestDefoe\Garage\Build;
-use ErnestDefoe\Garage\Gdpr\GarageData;
 use ErnestDefoe\Garage\Comment;
 use ErnestDefoe\Garage\Entry;
-use ErnestDefoe\Garage\Member;
 use ErnestDefoe\Garage\Extend\Feature;
+use ErnestDefoe\Garage\Gdpr\GarageData;
 use ErnestDefoe\Garage\Http\GaragePageContent;
 use ErnestDefoe\Garage\Listener\ForgetDeletedUser;
+use ErnestDefoe\Garage\Member;
 use ErnestDefoe\Garage\Notification\CommentBlueprint;
 use ErnestDefoe\Garage\Notification\NewEntryBlueprint;
 use ErnestDefoe\Garage\Notification\TeamInviteBlueprint;

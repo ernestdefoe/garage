@@ -28,8 +28,7 @@ class Cards
     public function __construct(
         private readonly Photos $photos,
         private readonly SlugManager $slugs,
-    )
-    {
+    ) {
         self::$byRequest ??= new WeakMap();
     }
 

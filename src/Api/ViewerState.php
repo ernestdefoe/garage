@@ -2,9 +2,9 @@
 
 namespace ErnestDefoe\Garage\Api;
 
-use Flarum\Api\Context;
 use ErnestDefoe\Garage\Follow;
 use ErnestDefoe\Garage\Like;
+use Flarum\Api\Context;
 use Psr\Http\Message\ServerRequestInterface;
 use WeakMap;
 

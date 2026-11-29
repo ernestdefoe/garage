@@ -7,7 +7,6 @@ use ErnestDefoe\Garage\Build;
 use ErnestDefoe\Garage\Comment;
 use ErnestDefoe\Garage\Entry;
 use ErnestDefoe\Garage\Notification\CommentBlueprint;
-use ErnestDefoe\Garage\Settings;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\AbstractDatabaseResource;
