@@ -251,7 +251,7 @@ class TeamTest extends TestCase
 
         [$status, $body] = $this->invite(1, 23);
         $this->assertSame(422, $status);
-        $this->assertStringContainsString('team.full', json_encode($body));
+        $this->assertSame($this->trans('team.full', ['count' => 20]), $body['errors'][0]['detail']);
         $this->assertSame(20, $this->database()->table('garage_members')->count());
     }
 
@@ -297,5 +297,11 @@ class TeamTest extends TestCase
         // Declining still works.
         [$status] = $this->call('DELETE', "/api/garage-members/$id", 3);
         $this->assertSame(204, $status);
+    }
+
+    /** A message as the forum renders it: the raw key on Flarum 2.0 (no strings loaded in tests), the English sentence on 2.x (default-language fallback). */
+    private function trans(string $key, array $params = []): string
+    {
+        return $this->app()->getContainer()->make('translator')->trans('ernestdefoe-garage.api.'.$key, $params);
     }
 }
