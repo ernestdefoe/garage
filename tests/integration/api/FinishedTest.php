@@ -68,6 +68,7 @@ class FinishedTest extends TestCase
     public function builds_already_finished_are_backfilled_from_their_log_or_publishing()
     {
         $db = $this->database();
+
         try {
             $db->getSchemaBuilder()->table('garage_builds', fn (Blueprint $table) => $table->dropColumn('finished_at'));
             $migration = require __DIR__.'/../../../migrations/2026_11_12_000009_add_finished_at_to_garage_builds.php';
