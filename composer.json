@@ -65,10 +65,11 @@
         }
     },
     "require-dev": {
+        "ernestdefoe/scribe": "*",
         "flarum/gdpr": "^2.0",
         "flarum/phpstan": "^2.0",
         "flarum/testing": "^2.0",
-        "ernestdefoe/scribe": "*"
+        "fof/photoswipe": "^2.0"
     },
     "suggest": {
         "flarum/gdpr": "Members' builds, log updates and comments in their data export, and erased with them",

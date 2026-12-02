@@ -27,7 +27,11 @@ class RichTextTest extends TestCase
         parent::setUp();
 
         // Scribe's tests run with it on; the rest without it.
-        $this->extension(...(str_contains($this->name(), 'without_scribe') ? ['ernestdefoe-garage'] : ['ernestdefoe-scribe', 'ernestdefoe-garage']));
+        $this->extension(...match (true) {
+            str_contains($this->name(), 'without_scribe') => ['ernestdefoe-garage'],
+            str_contains($this->name(), 'photoswipe') => ['ernestdefoe-scribe', 'fof-photoswipe', 'ernestdefoe-garage'],
+            default => ['ernestdefoe-scribe', 'ernestdefoe-garage'],
+        });
 
         $now = Carbon::now();
         $this->prepareDatabase([
@@ -186,5 +190,31 @@ class RichTextTest extends TestCase
 
         $count(1); // warm up
         $this->assertSame($count(1), $count(2));
+    }
+
+    /**
+     * mabioca, edonline d/236 #25: with FoF PhotoSwipe on, an image in a story
+     * or update opened in another tab. The formatter makes it a link, and
+     * Garage's viewer (RichHtml) hands these links to PhotoSwipe as its own
+     * photos are: `a[data-pswp]` around the image, pointing at the image.
+     */
+    #[Test]
+    public function with_photoswipe_an_image_in_a_story_or_update_is_a_link_the_viewer_takes()
+    {
+        $image = '<p>Before</p><p><img src="https://example.com/rust.png" alt="rust"></p>';
+        $this->assertSame(200, $this->patch('garage-builds', ['storySource' => $image])->getStatusCode());
+        $this->assertSame(200, $this->patch('garage-entries', ['bodySource' => $image])->getStatusCode());
+
+        $response = $this->send($this->request('GET', '/api/garage-entries')->withQueryParams(['filter' => ['build' => '1']]));
+        $entry = json_decode((string) $response->getBody(), true)['data'][0]['attributes'];
+
+        foreach ([$this->show('garage-builds', 3)['storyHtml'], $entry['bodyHtml']] as $html) {
+            $dom = new \DOMDocument();
+            @$dom->loadHTML('<?xml encoding="utf-8"?><div>'.$html.'</div>');
+            $links = (new \DOMXPath($dom))->query('//a[@data-pswp][img]');
+            $this->assertSame(1, $links->length, $html);
+            $this->assertSame('https://example.com/rust.png', $links->item(0)->getAttribute('href'));
+            $this->assertSafe($html);
+        }
     }
 }

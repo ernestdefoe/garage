@@ -2,6 +2,9 @@ import app from 'flarum/forum/app';
 import Model from 'flarum/common/Model';
 import type { GarageBuild, GarageCardData } from '../common/models';
 
+/** A web link in plain text: http(s), without the punctuation that ends a sentence. */
+export const LINK = /(https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]])/g;
+
 export const t = (key: string, params: Record<string, unknown> = {}) => app.translator.trans(`ernestdefoe-garage.forum.${key}`, params);
 
 /** A build's page: from a model or from a card's plain data. */

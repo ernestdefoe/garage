@@ -1,8 +1,7 @@
 import app from 'flarum/forum/app';
 import Component, { type ComponentAttrs } from 'flarum/common/Component';
 import TextEditor from 'flarum/common/components/TextEditor';
-import { LINK } from '../text';
-import { t } from '../util';
+import { LINK, t } from '../util';
 import type Mithril from 'mithril';
 
 /** Scribe's editor is on: its forum code has loaded, and the server takes its HTML. */

@@ -168,7 +168,40 @@ export class PhotoGrid {
   }
 }
 
+/** The image links Flarum's formatter makes: FoF PhotoSwipe's around an image, and FoF Upload's image preview. */
+const IMAGE_LINKS = 'a[data-pswp], a.FoFUpload--Upl-Image-Preview-Link';
+
+/**
+ * A story or update written in Scribe, as the formatter rendered it. Its images
+ * open in a viewer like the photos above, never by leaving the page or in a new
+ * tab (FoF Upload's preview link has `target="_blank"`).
+ */
+export class RichHtml {
+  view(vnode: Mithril.Vnode<{ html: string }, this>) {
+    return (
+      <div
+        className="Post-body GarageRichText"
+        onclick={(e: MouseEvent) => {
+          const link = (e.target as Element).closest?.<HTMLAnchorElement>(IMAGE_LINKS);
+          if (photoswipe || !link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          const links = Array.from((e.currentTarget as HTMLElement).querySelectorAll<HTMLAnchorElement>(IMAGE_LINKS));
+          openLightbox(
+            links.map((a) => ({ url: a.href, small: a.href, w: null, h: null })),
+            links.indexOf(link)
+          );
+        }}
+      >
+        {m.trust(vnode.attrs.html)}
+      </div>
+    );
+  }
+}
+
 // Read when this chunk loads: by then every enabled extension has booted.
 type PhotoSwipeGallery = new (component: unknown, selector: string) => { extend(app: unknown, extension: unknown): void };
 const photoswipe = (flarum.extensions['fof-photoswipe'] as { Gallery?: PhotoSwipeGallery } | undefined)?.Gallery;
-if (photoswipe) new photoswipe(PhotoGrid, '.GarageGallery').extend(app, { name: 'ernestdefoe-garage', exports: {} });
+if (photoswipe) {
+  new photoswipe(PhotoGrid, '.GarageGallery').extend(app, { name: 'ernestdefoe-garage', exports: {} });
+  new photoswipe(RichHtml, '.GarageRichText').extend(app, { name: 'ernestdefoe-garage', exports: {} });
+}
