@@ -25,9 +25,11 @@ Members show off their builds, whatever your forum is about: cars, PC builds, ke
 
 ```sh
 composer require ernestdefoe/garage
+php flarum extension:enable ernestdefoe-garage
+php flarum cache:clear
 ```
 
-Then set up your categories and their spec sheets on the extension's settings page.
+Enabling runs its migrations; you can also enable it in the admin panel instead of with the command. Then set up your categories and their spec sheets on the extension's settings page.
 
 ## Update
 
