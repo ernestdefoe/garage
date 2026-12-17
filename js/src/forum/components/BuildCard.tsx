@@ -6,6 +6,7 @@ import humanTime from 'flarum/common/helpers/humanTime';
 import Component, { type ComponentAttrs } from 'flarum/common/Component';
 import type { GarageBuild, GarageField } from '../../common/models';
 import { t, buildUrl, money, categoryColor, STAGE_ICONS } from '../util';
+import { digits } from '../astrolabe';
 
 /** The fields of a build's spec sheet that its category shows on cards, as "value unit". */
 export function cardSpecs(build: GarageBuild): { label: string; value: string }[] {
@@ -19,8 +20,9 @@ export function cardSpecs(build: GarageBuild): { label: string; value: string }[
 
 export function formatSpec(field: GarageField, value: unknown): string {
   if (field.type === 'number') {
-    // Grouped only from five digits: a year (1974) or a model number stays as typed.
-    const number = Math.abs(Number(value)) >= 10000 ? Number(value).toLocaleString() : String(value);
+    // Grouped only from five digits: a year (1974) or a model number stays as typed. In the forum's
+    // digits under Astrolabe (the unit is the admin's text and stays as written).
+    const number = digits(Math.abs(Number(value)) >= 10000 ? Number(value).toLocaleString() : String(value));
     return field.unit ? `${number} ${field.unit}` : number;
   }
   return String(value);

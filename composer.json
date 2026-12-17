@@ -60,7 +60,8 @@
                 "fof/photoswipe",
                 "ernestdefoe/scribe",
                 "flarum/markdown",
-                "fof/rich-text"
+                "fof/rich-text",
+                "ernestdefoe/astrolabe"
             ]
         }
     },
