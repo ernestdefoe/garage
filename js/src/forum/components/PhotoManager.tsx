@@ -125,8 +125,8 @@ export default class PhotoManager {
 
     return [
       cover && i > 0 ? button('fas fa-star', 'edit.make_cover', () => this.order(endpoint!, model!, i, 0)) : null,
-      i > 0 ? button('fas fa-arrow-left', 'edit.move_left', () => this.order(endpoint!, model!, i, i - 1)) : null,
-      i < count - 1 ? button('fas fa-arrow-right', 'edit.move_right', () => this.order(endpoint!, model!, i, i + 1)) : null,
+      i > 0 ? button('fas fa-arrow-left', 'edit.move_earlier', () => this.order(endpoint!, model!, i, i - 1)) : null,
+      i < count - 1 ? button('fas fa-arrow-right', 'edit.move_later', () => this.order(endpoint!, model!, i, i + 1)) : null,
       button('far fa-trash-alt', 'edit.remove_photo', () => this.remove(endpoint!, model!, i)),
     ];
   }

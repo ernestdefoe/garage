@@ -4,6 +4,7 @@ import extractText from 'flarum/common/utils/extractText';
 import type Mithril from 'mithril';
 import type { GaragePhoto } from '../../common/models';
 import { t } from '../util';
+import { arrowStep, swipeStep } from '../../common/kit/rtl';
 
 let holder: HTMLElement | null = null;
 
@@ -37,8 +38,9 @@ class Lightbox {
     this.index = vnode.attrs.index;
     this.keys = (e: KeyboardEvent) => {
       if (e.key === 'Escape') vnode.attrs.onclose();
-      if (e.key === 'ArrowRight') this.go(vnode.attrs, 1);
-      if (e.key === 'ArrowLeft') this.go(vnode.attrs, -1);
+      // ArrowLeft is "next" on a right-to-left forum, where the next button sits on the left.
+      const step = arrowStep(e.key);
+      if (step) this.go(vnode.attrs, step);
     };
     window.addEventListener('keydown', this.keys);
   }
@@ -74,7 +76,7 @@ class Lightbox {
         onpointerdown={(e: PointerEvent) => (this.start = e.clientX)}
         onpointerup={(e: PointerEvent) => {
           const moved = e.clientX - (this.start ?? e.clientX);
-          if (many && Math.abs(moved) > 50) this.go(vnode.attrs, moved < 0 ? 1 : -1);
+          if (many && Math.abs(moved) > 50) this.go(vnode.attrs, swipeStep(moved));
           this.start = null;
         }}
       >
